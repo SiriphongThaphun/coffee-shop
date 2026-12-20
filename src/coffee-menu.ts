@@ -3,8 +3,7 @@ import type { Coffee, CoffeeType } from './coffee.ts'
 export class CoffeeMenu {
   #items: Coffee[]
 
-  // ไม่ใช้ parameter properties: ประกาศ field ไว้ด้านบน แล้วกำหนดค่าใน constructor
-  // เก็บเป็นสำเนาด้วย slice() เพื่อไม่ให้การ add/remove ไปแก้ตัวแปรชุดที่ส่งเข้ามา
+  // คัดลอกด้วย slice() เพื่อไม่ให้การ add/remove ไปแก้อาร์เรย์ต้นฉบับ
   constructor(items: Coffee[]) {
     this.#items = items.slice()
   }
@@ -27,7 +26,7 @@ export class CoffeeMenu {
 
   add(coffee: Coffee): void {
     if (this.findById(coffee.id) !== undefined) {
-      throw new Error(`id ${coffee.id} มีอยู่แล้วในเมนู`)
+      throw new Error(`id ${coffee.id} ซ้ำ`)
     }
     this.#items.push(coffee)
   }
@@ -46,10 +45,10 @@ export class CoffeeMenu {
     for (const id of ids) {
       const coffee = this.findById(id)
       if (coffee === undefined) {
-        throw new Error(`ไม่พบเมนู id ${id}`)
+        throw new Error(`ไม่มีเมนู id ${id}`)
       }
       if (!coffee.available) {
-        throw new Error(`เมนู ${coffee.name} (id ${id}) ไม่พร้อมขาย`)
+        throw new Error(`${coffee.name} หมดชั่วคราว`)
       }
       total += coffee.price
     }
