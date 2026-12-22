@@ -46,3 +46,7 @@ Content-Type: application/json
 
 ### ลบเมนูที่ไม่มีอยู่ ต้องได้ 404
 DELETE {{baseUrl}}/coffees/999
+PATCH {{baseUrl}}/coffees/1
+Content-Type: application/json
+
+{ "available": false }
