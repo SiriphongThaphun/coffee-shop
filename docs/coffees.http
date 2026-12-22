@@ -46,6 +46,8 @@ Content-Type: application/json
 
 ### ลบเมนูที่ไม่มีอยู่ ต้องได้ 404
 DELETE {{baseUrl}}/coffees/999
+
+### Lab 5: ปิดการขายเมนู id 1 ต้องได้ 200 และ available เป็น false
 PATCH {{baseUrl}}/coffees/1
 Content-Type: application/json
 
